@@ -1,2 +1,3 @@
 upstox-python-sdk
 websockets
+requests
