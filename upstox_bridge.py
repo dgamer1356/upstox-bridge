@@ -76,3 +76,21 @@ async def option_chain_loop():
             if chain_payload:
                 await broadcast(json.dumps({"type": "option_chain", "data": chain_payload}))
         await asyncio.sleep(5)
+
+async def handle_client(websocket):
+    CONNECTED_CLIENTS.add(websocket)
+    try:
+        await websocket.wait_closed()
+    finally:
+        CONNECTED_CLIENTS.discard(websocket)
+
+async def main():
+    port = int(os.environ.get("PORT", 8765))
+    asyncio.create_task(option_chain_loop())
+
+    async with websockets.serve(handle_client, "0.0.0.0", port):
+        print(f"Bridge running on port {port}")
+        await asyncio.Future()
+
+if __name__ == "__main__":
+    asyncio.run(main())
