@@ -48,6 +48,7 @@ def fetch_chain_sync(instrument_key: str, expiry: str):
     resp = requests.get(url, headers=headers, params=params, timeout=5)
     if resp.status_code == 200:
         return resp.json().get("data", [])
+        print(f"Upstox error {resp.status_code} for {instrument_key} ({expiry}): {resp.text}")
     return []
 
 async def broadcast(message: str):
